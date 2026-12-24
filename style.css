@@ -1,0 +1,398 @@
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   THREE.JS SCENE
+========================================== */
+
+#scene {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+    position: fixed;
+    top: 50%;
+    left: 7%;
+    transform: translateY(-50%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+}
+
+.hero span {
+    display: block;
+    margin-top: 45px;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ==========================================
+   SKIP INTRO BUTTON
+========================================== */
+
+#skipIntro {
+    position: fixed;
+    top: 30px;
+    right: 35px;
+    z-index: 100;
+
+    padding: 12px 20px;
+
+    background: rgba(15, 15, 15, 0.8);
+    color: #aaa;
+
+    border: 1px solid #333;
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+
+#skipIntro:hover {
+    background: #003300;
+    color: #72ff9d;
+    border-color: #72ff9d;
+}
+
+#skipIntro:focus-visible {
+    outline: 2px solid #72ff9d;
+    outline-offset: 4px;
+}
+
+#skipIntro:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================
+   INTRO SECTION
+========================================== */
+
+.intro-scroll {
+    position: relative;
+    height: 100vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ==========================================
+   TERMINAL
+========================================== */
+
+.terminal {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+
+    background: #080c0a;
+    color: #72ff9d;
+
+    font-family: Consolas, "Courier New", monospace;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.8s ease-in-out;
+
+    padding: clamp(25px, 6vw, 90px);
+}
+
+/* ==========================================
+   TERMINAL HEADER
+========================================== */
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #24412d;
+}
+
+.terminal-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #72ff9d;
+    box-shadow: 0 0 12px #72ff9d;
+}
+
+.terminal-title {
+    color: #9abca4;
+    font-size: 13px;
+}
+
+/* ==========================================
+   TERMINAL TEXT
+========================================== */
+
+.terminal-content {
+    margin-top: 45px;
+
+    font-size: clamp(14px, 1.8vw, 22px);
+    line-height: 1.9;
+}
+
+#terminalText {
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cursor {
+    display: inline;
+    color: #72ff9d;
+
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   LARGE WELCOME MESSAGE
+========================================== */
+
+.terminal-welcome {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #72ff9d;
+
+    text-shadow:
+        0 0 12px rgba(114, 255, 157, 0.35);
+}
+
+/* ==========================================
+   CONTINUE PROMPT
+========================================== */
+
+#continuePrompt {
+    position: fixed;
+
+    bottom: 45px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #72ff9d;
+
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition: opacity 0.5s ease;
+
+    pointer-events: none;
+}
+
+#continuePrompt.visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   PORTFOLIO
+========================================== */
+
+.portfolio {
+    position: relative;
+    z-index: 5;
+
+    min-height: 100vh;
+
+    background: #0b0b0b;
+
+    padding: 110px 7%;
+}
+
+.portfolio-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: #72ff9d;
+
+    letter-spacing: 3px;
+    font-size: 12px;
+
+    margin-bottom: 25px;
+}
+
+.portfolio h2 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    letter-spacing: -0.05em;
+}
+
+.description {
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.portfolio h3 {
+    margin-top: 100px;
+    margin-bottom: 30px;
+
+    font-size: 28px;
+}
+
+/* ==========================================
+   PROJECT CARDS
+========================================== */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project {
+    background: #151515;
+
+    border: 1px solid #292929;
+    border-radius: 14px;
+
+    padding: 30px;
+    min-height: 240px;
+
+    transition:
+        transform 0.3s,
+        border-color 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+    border-color: #72ff9d;
+}
+
+.project span {
+    color: #72ff9d;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.project h4 {
+    margin-top: 25px;
+    font-size: 23px;
+}
+
+.project p {
+    margin-top: 15px;
+
+    color: #aaa;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 800px) {
+
+    .hero {
+        left: 6%;
+        right: 6%;
+        top: 25%;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio {
+        padding: 80px 6%;
+    }
+
+    #skipIntro {
+        top: 15px;
+        right: 15px;
+        padding: 10px 14px;
+        font-size: 10px;
+    }
+
+    .terminal-content {
+        margin-top: 30px;
+        line-height: 1.6;
+    }
+
+    #continuePrompt {
+        bottom: 25px;
+        width: 90%;
+    }
+}
+
+/* ==========================================
+   PORTFOLIO HEADING TYPING
+========================================== */
+
+#portfolioHeading {
+    min-height: 1.2em;
+}
+
