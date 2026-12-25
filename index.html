@@ -4,59 +4,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <meta
+        name="description"
+        content="Gethin's personal portfolio showcasing hardware, electronics, robotics and software development projects."
+    >
 
     <title>Gethin | Portfolio</title>
 
-    <!-- Browser favicon -->
+    <!-- FAVICONS -->
     <link rel="icon" type="image/png" href="./favicon.png">
-
-    <!-- iPhone and iPad home screen -->
-    <link rel="apple-touch-icon"
-          sizes="180x180"
-          href="./apple-touch-icon.png">
-
-    <!-- Android icon -->
-    <link rel="icon"
-          type="image/png"
-          sizes="192x192"
-          href="./android-chrome-192x192.png">
-
-    <!-- Browser theme colour -->
-    <meta name="theme-color" content="#080808">
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./android-chrome-192x192.png">
 
     <link rel="manifest" href="./site.webmanifest">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <!-- 3D LAPTOP -->
+    <!-- ==========================================
+         3D LOADING SCREEN
+    ========================================== -->
+
+    <div id="loadingScreen" role="status" aria-live="polite">
+
+        <div class="loading-inner">
+
+            <h1>GETHIN G</h1>
+
+            <p id="loadingStatus">
+                INITIALISING 3D ENVIRONMENT...
+            </p>
+
+            <div class="loading-bar" id="loadingBar">
+                <div id="loadingProgress"></div>
+            </div>
+
+            <p id="loadingPercentage">
+                PREPARING ASSETS...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         3D LAPTOP
+    ========================================== -->
+
     <div id="scene"></div>
 
+
     <!-- SKIP INTRO -->
+
     <button id="skipIntro" type="button">
         SKIP INTRO →
     </button>
 
-    <!-- OPENING TEXT -->
+
+    <!-- OPENING HERO -->
+
     <div class="hero">
+
         <h1>GETHIN G</h1>
+
         <p>Engineering • Electronics • Programming</p>
+
         <span>SCROLL TO ENTER ↓</span>
+
     </div>
 
-    <!-- INTRODUCTION -->
+
+    <!-- ==========================================
+         TERMINAL INTRODUCTION
+    ========================================== -->
+
     <section class="intro-scroll" id="intro">
 
-        <!-- TERMINAL -->
         <div class="terminal" id="terminal">
 
             <div class="terminal-header">
+
                 <span class="terminal-dot"></span>
+
                 <span class="terminal-title">
                     gethin.app@portfolio:~
                 </span>
+
             </div>
 
             <div class="terminal-content">
@@ -71,97 +108,659 @@
 
     </section>
 
-    <!-- MAIN PORTFOLIO -->
+
+    <!-- ==========================================
+         MAIN PORTFOLIO
+    ========================================== -->
+
     <main class="portfolio" id="portfolio">
 
         <div class="portfolio-inner">
 
-            <p class="eyebrow">
-                COMPUTER SCIENCE PORTFOLIO
-            </p>
+            <!-- ABOUT -->
 
-   <h2 id="portfolioHeading">
-    <span id="portfolioTyping"></span>
-</h2>
+            <section class="about-section">
+
+                <p class="eyebrow">
+                    COMPUTER SCIENCE PORTFOLIO
+                </p>
+
+                <h2 id="portfolioHeading">
+                    <span id="portfolioTyping"></span>
+                </h2>
+
+                <p class="description">
+                    I'm a 16-year-old student and self-taught
+                    hardware &amp; software developer with a passion
+                    for technology. I am interested in electronics,
+                    robotics, programming &amp; software engineering
+                    and I enjoy designing and building projects
+                    from scratch.
+                </p>
+
+            </section>
 
 
-            <p class="description">
-                I'm a 16-year-old student and self-taught hardware
-                & software developer with a passion for technology.
-                I am interested in electronics, robotics, programming
-                & software engineering and I enjoy designing and
-                building projects from scratch.
-            </p>
+            <!-- ==========================================
+                 HARDWARE PROJECTS
+            ========================================== -->
 
-            <h3>Featured Projects</h3>
+            <section class="project-section" id="hardware">
 
-            <div class="projects">
+                <div class="section-heading">
 
-                <article class="project">
-                    <span>01 / HARDWARE</span>
+                    <div>
+                        <p class="section-label">01 / ENGINEERING</p>
+                        <h3>Hardware</h3>
+                    </div>
 
-                    <h4>Gethin-75 Keyboard</h4>
+                    <span class="project-count">
+                        06 PROJECTS
+                    </span>
 
-                    <p>
-                        A custom mechanical keyboard designed using
-                        KiCad, Fusion 360 and CircuitPython.
-                    </p>
-                </article>
+                </div>
 
-                <article class="project">
-                    <span>02 / ROBOTICS</span>
+                
 
-                    <h4>GG Battle Robot</h4>
 
-                    <p>
-                        A robotics project exploring wireless control,
-                        electronics and mechanical design.
-                    </p>
-                </article>
+                <div class="projects">
 
-                <article class="project">
-                    <span>03 / ELECTRONICS</span>
+                     <article class="project">
 
-                    <h4>Gethin Hackpad</h4>
+                        <div class="project-image">
 
-                    <p>
-                        A custom macropad involving PCB design,
-                        soldering and programming.
-                    </p>
-                </article>
+                            <img
+                                src="./images/hardware/hackpad_photo.png"
+                                alt="Gethin Hackpad with nine mechanical keys"
+                                loading="lazy"
+                            >
 
-            </div>
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                ELECTRONICS
+                            </span>
+
+                            <h4>Gethin Hackpad</h4>
+
+                            <p>
+                                A custom mechanical macropad involving
+                                PCB design, soldering and programming.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/hackpad_2025"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>PCB Design</span>
+                                <span>RP2040</span>
+                                <span>Firmware</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 01: GETHIN-75 -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/hardware/keyboard_photo.png"
+                                alt="Gethin-75 custom mechanical keyboard"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                PCB DESIGN
+                            </span>
+
+                            <h4>Gethin-75 Keyboard</h4>
+
+                            <p>
+                                A custom mechanical keyboard designed
+                                using KiCad, Fusion 360 and CircuitPython.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/Gethin-75"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>KiCad</span>
+                                <span>Fusion 360</span>
+                                <span>CircuitPython</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 02: GG BATTLE ROBOT -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/hardware/combatrobot_photo.png"
+                                alt="GG Battle Robot"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                ROBOTICS
+                            </span>
+
+                            <h4>GG Battle Robot</h4>
+
+                            <p>
+                                A robotics project exploring wireless
+                                control, electronics and mechanical design.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/GG-Battle-robot"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>Robotics</span>
+                                <span>Electronics</span>
+                                <span>Wireless Control</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 03: GETHIN HACKPAD -->
+
+                   
+
+                    <!-- 04: GHOSTONE -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/hardware/ghost_one_concept.png"
+                                alt="GhostOne handheld electronics project"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                EMBEDDED SYSTEMS
+                            </span>
+
+                            <h4>GhostOne</h4>
+
+                            <p>
+                                A multifunctional handheld electronics
+                                project exploring embedded systems
+                                and hardware design.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/GhostOne"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>Embedded Systems</span>
+                                <span>Electronics</span>
+                                <span>Hardware</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 05: 555 BLINKY -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/hardware/blinky_cad_photo.png"
+                                alt="555 Blinky LED electronics circuit"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                ELECTRONICS
+                            </span>
+
+                            <h4>555 Blinky</h4>
+
+                            <p>
+                                An analogue LED circuit built around
+                                the classic 555 timer IC.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/Gethin-blinky"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>555 Timer</span>
+                                <span>Analogue</span>
+                                <span>LEDs</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- 06: A1 MINI CAMERA -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/hardware/a1m_cam_photo.png"
+                                alt="A1 Mini external camera system"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                3D PRINTING
+                            </span>
+
+                            <h4>A1 Mini Camera System</h4>
+
+                            <p>
+                                A custom external camera system designed
+                                for monitoring and recording 3D prints.
+                            </p>
+
+                            <a
+                                href="https://github.com/gethin101/A1-mini-camera-system"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>3D Printing</span>
+                                <span>Camera</span>
+                                <span>CAD</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 SOFTWARE PROJECTS
+            ========================================== -->
+
+            <section class="project-section" id="software">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">02 / DEVELOPMENT</p>
+                        <h3>Software</h3>
+                    </div>
+
+                    <span class="project-count">
+                        06 PROJECTS
+                    </span>
+
+                </div>
+
+
+                <div class="projects">
+
+                    <!-- SOFTWARE 01: PORTFOLIO -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/portfolio-v2.jpg"
+                                alt="Gethin Portfolio V2 website"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                WEB DEVELOPMENT
+                            </span>
+
+                            <h4>Gethin Portfolio V2</h4>
+
+                            <p>
+                                An interactive portfolio featuring
+                                Three.js, cinematic animations and
+                                a terminal-inspired interface.
+                            </p>
+
+                            <a
+                                href="https://gethin.app"
+                                class="project-link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View Project ↗
+                            </a>
+
+                            <div class="project-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Three.js</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOFTWARE 02: PYTHON -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/python-projects.jpg"
+                                alt="Python programming projects"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                PYTHON
+                            </span>
+
+                            <h4>Python Projects</h4>
+
+                            <p>
+                                A collection of programming experiments,
+                                automation tools and Python applications.
+                            </p>
+
+                            <span class="project-link project-link-pending">
+                                DETAILS COMING SOON
+                            </span>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Automation</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOFTWARE 03: KEYBOARD FIRMWARE -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/keyboard-firmware.jpg"
+                                alt="Custom keyboard firmware development"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                EMBEDDED SOFTWARE
+                            </span>
+
+                            <h4>Keyboard Firmware</h4>
+
+                            <p>
+                                Custom keyboard firmware and key mappings
+                                developed using CircuitPython.
+                            </p>
+
+                            <span class="project-link project-link-pending">
+                                DETAILS COMING SOON
+                            </span>
+
+                            <div class="project-tags">
+                                <span>CircuitPython</span>
+                                <span>Firmware</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOFTWARE 04: WEB EXPERIMENTS -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/web-experiments.jpg"
+                                alt="Web development experiments"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                WEB DEVELOPMENT
+                            </span>
+
+                            <h4>Web Experiments</h4>
+
+                            <p>
+                                Experiments exploring interactive
+                                interfaces, animations and frontend
+                                development.
+                            </p>
+
+                            <span class="project-link project-link-pending">
+                                DETAILS COMING SOON
+                            </span>
+
+                            <div class="project-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOFTWARE 05 -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/software-05.jpg"
+                                alt="Software project placeholder"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                SOFTWARE
+                            </span>
+
+                            <h4>Software Project 05</h4>
+
+                            <p>
+                                Details about this project will
+                                be added soon.
+                            </p>
+
+                            <span class="project-link project-link-pending">
+                                COMING SOON
+                            </span>
+
+                            <div class="project-tags">
+                                <span>In Development</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SOFTWARE 06 -->
+
+                    <article class="project">
+
+                        <div class="project-image">
+
+                            <img
+                                src="./images/software/software-06.jpg"
+                                alt="Software project placeholder"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-category">
+                                SOFTWARE
+                            </span>
+
+                            <h4>Software Project 06</h4>
+
+                            <p>
+                                Details about this project will
+                                be added soon.
+                            </p>
+
+                            <span class="project-link project-link-pending">
+                                COMING SOON
+                            </span>
+
+                            <div class="project-tags">
+                                <span>In Development</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
 
         </div>
 
     </main>
 
-    <script type="module" src="script.js"></script>
+
+    <!-- ==========================================
+         IMAGE FALLBACK
+    ========================================== -->
+
+    <script>
+        document.querySelectorAll(".project-image img").forEach((img) => {
+
+            img.addEventListener("error", () => {
+
+                const placeholder = document.createElement("span");
+
+                placeholder.textContent = "IMAGE COMING SOON";
+
+                img.replaceWith(placeholder);
+
+            });
+
+        });
+    </script>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script type="module" src="./script.js"></script>
 
 </body>
-
-<!-- 3D LOADING SCREEN -->
-<div id="loadingScreen" role="status" aria-live="polite">
-
-    <div class="loading-inner">
-
-        <h1>GETHIN G</h1>
-
-        <p id="loadingStatus">
-            INITIALISING 3D ENVIRONMENT...
-        </p>
-
-        <div class="loading-bar" id="loadingBar">
-            <div id="loadingProgress"></div>
-        </div>
-
-        <p id="loadingPercentage">PREPARING ASSETS...</p>
-
-    </div>
-
-</div>
-
-
-
-
 </html>
