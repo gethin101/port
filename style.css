@@ -19,6 +19,7 @@ body {
     overflow-x: hidden;
 }
 
+
 /* ==========================================
    THREE.JS SCENE
 ========================================== */
@@ -35,6 +36,7 @@ body {
     width: 100%;
     height: 100%;
 }
+
 
 /* ==========================================
    HERO
@@ -67,6 +69,7 @@ body {
     font-size: 12px;
     letter-spacing: 3px;
 }
+
 
 /* ==========================================
    SKIP INTRO BUTTON
@@ -114,6 +117,7 @@ body {
     transform: scale(0.97);
 }
 
+
 /* ==========================================
    INTRO SECTION
 ========================================== */
@@ -124,6 +128,7 @@ body {
     z-index: 2;
     pointer-events: none;
 }
+
 
 /* ==========================================
    TERMINAL
@@ -147,6 +152,7 @@ body {
 
     padding: clamp(25px, 6vw, 90px);
 }
+
 
 /* ==========================================
    TERMINAL HEADER
@@ -176,6 +182,7 @@ body {
     color: #9abca4;
     font-size: 13px;
 }
+
 
 /* ==========================================
    TERMINAL TEXT
@@ -207,6 +214,7 @@ body {
     }
 }
 
+
 /* ==========================================
    LARGE WELCOME MESSAGE
 ========================================== */
@@ -219,6 +227,7 @@ body {
     text-shadow:
         0 0 12px rgba(114, 255, 157, 0.35);
 }
+
 
 /* ==========================================
    CONTINUE PROMPT
@@ -251,8 +260,9 @@ body {
     opacity: 1;
 }
 
+
 /* ==========================================
-   PORTFOLIO
+   MAIN PORTFOLIO
 ========================================== */
 
 .portfolio {
@@ -263,12 +273,21 @@ body {
 
     background: #0b0b0b;
 
-    padding: 110px 7%;
+    padding: 110px 7% 140px;
 }
 
 .portfolio-inner {
     max-width: 1200px;
     margin: auto;
+}
+
+
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about-section {
+    margin-bottom: 90px;
 }
 
 .eyebrow {
@@ -283,6 +302,11 @@ body {
 .portfolio h2 {
     font-size: clamp(3rem, 7vw, 6rem);
     letter-spacing: -0.05em;
+    line-height: 1.1;
+}
+
+#portfolioHeading {
+    min-height: 1.2em;
 }
 
 .description {
@@ -295,60 +319,301 @@ body {
     font-size: 18px;
 }
 
-.portfolio h3 {
-    margin-top: 100px;
-    margin-bottom: 30px;
 
-    font-size: 28px;
+/* ==========================================
+   PROJECT SECTIONS
+========================================== */
+
+.project-section {
+    margin-top: 0;
 }
+
+.project-section + .project-section {
+    margin-top: 110px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: #72ff9d;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 12px;
+}
+
+.portfolio .section-heading h3 {
+    margin: 0;
+
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.project-count {
+    color: #777;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    padding-bottom: 6px;
+}
+
+
+/* ==========================================
+   PROJECT GRID
+========================================== */
+
+.projects {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: stretch;
+}
+
 
 /* ==========================================
    PROJECT CARDS
 ========================================== */
 
-.projects {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
 .project {
-    background: #151515;
+    display: flex;
+    flex-direction: column;
 
-    border: 1px solid #292929;
+    background: #131513;
+
+    border: 1px solid #292e2a;
     border-radius: 14px;
 
-    padding: 30px;
-    min-height: 240px;
+    overflow: hidden;
+
+    min-width: 0;
+    min-height: 475px;
 
     transition:
-        transform 0.3s,
-        border-color 0.3s;
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .project:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
+
     border-color: #72ff9d;
+    background: #171b18;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.25);
 }
 
-.project span {
+
+/* ==========================================
+   PROJECT IMAGE
+========================================== */
+
+.project-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19231c 0%,
+            #101713 50%,
+            #0b100d 100%
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-bottom: 1px solid #292e2a;
+
+    overflow: hidden;
+}
+
+.project-image > span {
+    color: #66816e;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    text-align: center;
+    padding: 15px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.project:hover .project-image img {
+    transform: scale(1.04);
+}
+
+
+/* ==========================================
+   PROJECT CONTENT
+========================================== */
+
+.project-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 25px;
+}
+
+.project-category {
     color: #72ff9d;
 
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+
+    line-height: 1.5;
 }
 
 .project h4 {
-    margin-top: 25px;
-    font-size: 23px;
+    margin-top: 15px;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: -0.02em;
 }
 
 .project p {
-    margin-top: 15px;
+    margin-top: 12px;
 
-    color: #aaa;
-    line-height: 1.6;
+    color: #a0a0a0;
+
+    font-size: 14px;
+    line-height: 1.7;
 }
+
+
+/* ==========================================
+   PROJECT LINKS
+========================================== */
+
+.project-link {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin-top: 22px;
+
+    color: #72ff9d;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+a.project-link:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+a.project-link:focus-visible {
+    outline: 2px solid #72ff9d;
+    outline-offset: 5px;
+    border-radius: 2px;
+}
+
+.project-link-pending {
+    color: #6f8174;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   TECHNOLOGY TAGS
+========================================== */
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.project-tags span {
+    display: inline-block;
+
+    color: #a2ada5;
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    background: #1c241e;
+    border: 1px solid #2b382f;
+
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .projects {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .project-section + .project-section {
+        margin-top: 95px;
+    }
+
+}
+
 
 /* ==========================================
    MOBILE
@@ -362,17 +627,23 @@ body {
         top: 25%;
     }
 
-    .projects {
-        grid-template-columns: 1fr;
+    .portfolio {
+        padding: 80px 6% 100px;
     }
 
-    .portfolio {
-        padding: 80px 6%;
+    .about-section {
+        margin-bottom: 75px;
+    }
+
+    .description {
+        font-size: 16px;
+        line-height: 1.8;
     }
 
     #skipIntro {
         top: 15px;
         right: 15px;
+
         padding: 10px 14px;
         font-size: 10px;
     }
@@ -386,15 +657,66 @@ body {
         bottom: 25px;
         width: 90%;
     }
+
 }
+
 
 /* ==========================================
-   PORTFOLIO HEADING TYPING
+   SMALL MOBILE
 ========================================== */
 
-#portfolioHeading {
-    min-height: 1.2em;
+@media (max-width: 600px) {
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .project-section + .project-section {
+        margin-top: 85px;
+    }
+
+    .section-heading {
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .portfolio .section-heading h3 {
+        font-size: 2.2rem;
+    }
+
+    .project-count {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .project {
+        min-height: auto;
+    }
+
+    .project-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .project-content {
+        padding: 23px;
+    }
+
+    .project h4 {
+        font-size: 21px;
+    }
+
+    .project p {
+        font-size: 14px;
+    }
+
+    .project-tags {
+        padding-top: 25px;
+    }
+
 }
+
 
 /* ==========================================
    3D LOADING SCREEN
@@ -424,33 +746,43 @@ body {
     font-size: clamp(2.5rem, 7vw, 4rem);
     font-weight: 900;
     letter-spacing: -0.06em;
+
     margin-bottom: 25px;
 }
 
 #loadingStatus {
     font-family: Consolas, monospace;
+
     font-size: 12px;
     letter-spacing: 2px;
+
     color: #aaa;
+
     margin-bottom: 25px;
 }
 
 .loading-bar {
     height: 3px;
+
     background: #252525;
+
     overflow: hidden;
 }
 
 #loadingProgress {
     width: 0%;
     height: 100%;
+
     background: #72ff9d;
+
     transition: width 0.15s linear;
 }
 
 #loadingPercentage {
     margin-top: 12px;
+
     color: #888;
+
     font-family: Consolas, monospace;
     font-size: 12px;
 }
@@ -460,21 +792,57 @@ body {
     pointer-events: none;
 }
 
-/* Used when exact download progress is unavailable */
+
+/* ==========================================
+   INDETERMINATE LOADING BAR
+========================================== */
+
 .loading-bar.indeterminate #loadingProgress {
     width: 30%;
-    animation: loadingSweep 1.2s ease-in-out infinite;
+
+    animation:
+        loadingSweep 1.2s ease-in-out infinite;
 }
 
 @keyframes loadingSweep {
-    from { transform: translateX(-110%); }
-    to { transform: translateX(340%); }
+
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(340%);
+    }
+
 }
 
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
+    .project {
+        transition: none;
+    }
+
+    .project:hover {
+        transform: none;
+    }
+
+    .project-image img {
+        transition: none;
+    }
+
+    .project:hover .project-image img {
+        transform: none;
+    }
+
     .loading-bar.indeterminate #loadingProgress {
         animation: none;
         width: 100%;
         opacity: 0.35;
     }
+
 }
