@@ -8,4 +8,4 @@ My personal engineering and development portfolio featuring a cinematic 3D lapto
 
 🌐 https://gethin.app
 
-© 2026 Gethin191
+© 2026 [gethin101](https://github.com/gethin101)
