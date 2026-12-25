@@ -24,6 +24,9 @@ const ZOOM_DURATION = 2200;
 const FADE_DURATION = 800;
 const TYPING_SPEED = 25;
 const PORTFOLIO_DURATION = 1500;
+const MIN_LOADING_DURATION = 1500;
+const loadingStartTime = performance.now();
+
 
 // ==========================================
 // SCENE
@@ -184,6 +187,96 @@ const typingController = new AbortController();
 
 const cameraTarget = new THREE.Vector3();
 
+
+// ==========================================
+// 3D LOADING SCREEN
+// ==========================================
+
+const loadingScreen = document.getElementById("loadingScreen");
+const loadingBar = document.getElementById("loadingBar");
+const loadingProgress = document.getElementById("loadingProgress");
+const loadingPercentage = document.getElementById("loadingPercentage");
+const loadingStatus = document.getElementById("loadingStatus");
+
+function showPreparing() {
+    loadingBar.classList.add("indeterminate");
+    loadingPercentage.textContent = "PREPARING ASSETS...";
+}
+
+function updateLoadingProgress(event) {
+
+    if (!event.lengthComputable || event.total <= 0) {
+        showPreparing();
+        return;
+    }
+
+    loadingBar.classList.remove("indeterminate");
+    loadingProgress.style.removeProperty("transform");
+
+
+    const percent = Math.min(
+        100,
+        Math.max(0, (event.loaded / event.total) * 100)
+    );
+
+    loadingProgress.style.width = `${percent}%`;
+
+    loadingPercentage.textContent =
+        `MODEL DOWNLOAD: ${Math.floor(percent)}%`;
+}
+
+
+function finishLoading() {
+
+    if (!loadingScreen.isConnected) return;
+
+    const elapsed = performance.now() - loadingStartTime;
+
+    const remaining = Math.max(
+        0,
+        MIN_LOADING_DURATION - elapsed
+    );
+
+    // Model is ready
+    loadingBar.classList.remove("indeterminate");
+
+    loadingProgress.style.width = "100%";
+    loadingProgress.style.transform = "none";
+
+    loadingStatus.textContent = "OBJECTS READY";
+    loadingStatus.style.color = "#72ff9d";
+
+    loadingPercentage.textContent = "100%";
+
+    // Wait until minimum loading time has passed
+    setTimeout(() => {
+
+        if (!loadingScreen.isConnected) return;
+
+        loadingScreen.classList.add("hidden");
+
+        loadingScreen.addEventListener(
+            "transitionend",
+            () => loadingScreen.remove(),
+            { once: true }
+        );
+
+    }, remaining + 150);
+}
+
+function loadingError() {
+
+    loadingBar.classList.remove("indeterminate");
+
+    loadingStatus.textContent = "FAILED TO LOAD 3D ENVIRONMENT";
+    loadingStatus.style.color = "#ff5555";
+
+    loadingPercentage.textContent =
+        "PLEASE REFRESH OR SELECT SKIP INTRO";
+}
+
+showPreparing();
+
 // ==========================================
 // LOAD LAPTOP
 // ==========================================
@@ -239,6 +332,7 @@ mtlLoader.load(
                 laptopGroup.add(laptop);
 
                 modelLoaded = true;
+                finishLoading();
 
                 console.log("Laptop loaded successfully!");
 
@@ -248,18 +342,24 @@ mtlLoader.load(
                 }
             },
 
-            undefined,
+            (event) => {
+                updateLoadingProgress(event);
+            },
 
             (error) => {
                 console.error("Laptop loading error:", error);
+                loadingError();
             }
         );
     },
 
-    undefined,
+    () => {
+        showPreparing();
+    },
 
     (error) => {
         console.error("Material loading error:", error);
+        loadingError();
     }
 );
 
@@ -813,6 +913,10 @@ function cleanupIntro() {
 function skipIntro() {
 
     if (state === "portfolio") return;
+
+    if (loadingScreen.isConnected) {
+        loadingScreen.remove();
+    }
 
     state = "portfolio";
 
