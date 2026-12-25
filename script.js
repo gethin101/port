@@ -664,7 +664,7 @@ async function startTyping() {
             "> INITIALISING OPERATING SYSTEM...\n"
         );
 
-        await pause(2000);
+        await pause(1000);
 
         // CLIENT DETECTION
         await typeText(
@@ -707,7 +707,7 @@ async function startTyping() {
             "\n> ACCESS GRANTED.\n"
         );
 
-        await pause(500);
+        await pause(1500);
 
         // LARGE WELCOME
         cursor.before(
