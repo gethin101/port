@@ -6,6 +6,6 @@ My personal engineering and development portfolio featuring a cinematic 3D lapto
 
 **Hosting:** GitHub Pages
 
-🌐 https://gethin.app
+🌐 <a href="https://gethin.app" target="_blank" rel="noopener noreferrer">gethin.app ↗</a>
 
-© 2026 [gethin101](https://github.com/gethin101)
+© 2026 <a href="https://github.com/gethin101" target="_blank" rel="noopener noreferrer">gethin101</a>
