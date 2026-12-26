@@ -6,6 +6,7 @@ import { OBJLoader } from
 import { MTLLoader } from
 "https://esm.sh/three@0.180.0/examples/jsm/loaders/MTLLoader.js";
 
+
 // ==========================================
 // PAGE RESET
 // ==========================================
@@ -16,6 +17,7 @@ if ("scrollRestoration" in history) {
 
 window.scrollTo(0, 0);
 
+
 // ==========================================
 // SETTINGS
 // ==========================================
@@ -25,6 +27,7 @@ const FADE_DURATION = 800;
 const TYPING_SPEED = 25;
 const PORTFOLIO_DURATION = 1500;
 const MIN_LOADING_DURATION = 1500;
+
 const loadingStartTime = performance.now();
 
 
@@ -33,7 +36,9 @@ const loadingStartTime = performance.now();
 // ==========================================
 
 const scene = new THREE.Scene();
+
 scene.background = new THREE.Color(0x080808);
+
 
 // ==========================================
 // CAMERA
@@ -46,11 +51,13 @@ const camera = new THREE.PerspectiveCamera(
     1000
 );
 
+
 // ==========================================
 // SAVED CAMERA VIEWS
 // ==========================================
 
 const startView = {
+
     zoom: 0.75,
 
     rotation: {
@@ -72,7 +79,9 @@ const startView = {
     )
 };
 
+
 const endView = {
+
     zoom: 3.4,
 
     rotation: {
@@ -93,6 +102,7 @@ const endView = {
         -1.4
     )
 };
+
 
 // ==========================================
 // RENDERER
@@ -115,6 +125,7 @@ document.getElementById("scene").appendChild(
     renderer.domElement
 );
 
+
 // ==========================================
 // LIGHTING
 // ==========================================
@@ -129,7 +140,9 @@ const directionalLight = new THREE.DirectionalLight(
 );
 
 directionalLight.position.set(5, 10, 7);
+
 scene.add(directionalLight);
+
 
 const fillLight = new THREE.DirectionalLight(
     0x6699ff,
@@ -137,7 +150,9 @@ const fillLight = new THREE.DirectionalLight(
 );
 
 fillLight.position.set(-5, 3, -5);
+
 scene.add(fillLight);
+
 
 // ==========================================
 // LAPTOP GROUP
@@ -150,15 +165,19 @@ laptopGroup.position.y = -0.3;
 
 scene.add(laptopGroup);
 
+
 // ==========================================
 // ELEMENTS
 // ==========================================
 
 const hero = document.querySelector(".hero");
+
 const terminal = document.getElementById("terminal");
+
 const terminalText = document.getElementById("terminalText");
 
 const introSection = document.querySelector(".intro-scroll");
+
 const portfolio = document.querySelector(".portfolio");
 
 const sceneElement = document.getElementById("scene");
@@ -170,6 +189,7 @@ const continuePrompt = document.getElementById(
 const skipIntroButton = document.getElementById(
     "skipIntro"
 );
+
 
 // ==========================================
 // STATE
@@ -189,34 +209,90 @@ const cameraTarget = new THREE.Vector3();
 
 
 // ==========================================
+// FEATURED MODEL LOADING SIGNAL
+// ==========================================
+
+// This flag means the featured viewers have
+// permission to start loading.
+//
+// It does not necessarily mean the laptop
+// itself has finished downloading.
+
+window.laptopModelReady = false;
+
+
+function startFeaturedModelLoading() {
+
+    // Prevent duplicate events
+    if (window.laptopModelReady) return;
+
+    window.laptopModelReady = true;
+
+    window.dispatchEvent(
+        new Event("laptopModelLoaded")
+    );
+
+    console.log(
+        "Featured 3D model loading requested."
+    );
+}
+
+
+// ==========================================
 // 3D LOADING SCREEN
 // ==========================================
 
-const loadingScreen = document.getElementById("loadingScreen");
-const loadingBar = document.getElementById("loadingBar");
-const loadingProgress = document.getElementById("loadingProgress");
-const loadingPercentage = document.getElementById("loadingPercentage");
-const loadingStatus = document.getElementById("loadingStatus");
+const loadingScreen = document.getElementById(
+    "loadingScreen"
+);
+
+const loadingBar = document.getElementById(
+    "loadingBar"
+);
+
+const loadingProgress = document.getElementById(
+    "loadingProgress"
+);
+
+const loadingPercentage = document.getElementById(
+    "loadingPercentage"
+);
+
+const loadingStatus = document.getElementById(
+    "loadingStatus"
+);
+
 
 function showPreparing() {
+
     loadingBar.classList.add("indeterminate");
-    loadingPercentage.textContent = "PREPARING ASSETS...";
+
+    loadingPercentage.textContent =
+        "PREPARING ASSETS...";
 }
+
 
 function updateLoadingProgress(event) {
 
     if (!event.lengthComputable || event.total <= 0) {
+
         showPreparing();
+
         return;
     }
 
     loadingBar.classList.remove("indeterminate");
-    loadingProgress.style.removeProperty("transform");
 
+    loadingProgress.style.removeProperty(
+        "transform"
+    );
 
     const percent = Math.min(
         100,
-        Math.max(0, (event.loaded / event.total) * 100)
+        Math.max(
+            0,
+            (event.loaded / event.total) * 100
+        )
     );
 
     loadingProgress.style.width = `${percent}%`;
@@ -230,25 +306,26 @@ function finishLoading() {
 
     if (!loadingScreen.isConnected) return;
 
-    const elapsed = performance.now() - loadingStartTime;
+    const elapsed =
+        performance.now() - loadingStartTime;
 
     const remaining = Math.max(
         0,
         MIN_LOADING_DURATION - elapsed
     );
 
-    // Model is ready
     loadingBar.classList.remove("indeterminate");
 
     loadingProgress.style.width = "100%";
+
     loadingProgress.style.transform = "none";
 
     loadingStatus.textContent = "OBJECTS READY";
+
     loadingStatus.style.color = "#72ff9d";
 
     loadingPercentage.textContent = "100%";
 
-    // Wait until minimum loading time has passed
     setTimeout(() => {
 
         if (!loadingScreen.isConnected) return;
@@ -264,18 +341,23 @@ function finishLoading() {
     }, remaining + 150);
 }
 
+
 function loadingError() {
 
     loadingBar.classList.remove("indeterminate");
 
-    loadingStatus.textContent = "FAILED TO LOAD 3D ENVIRONMENT";
+    loadingStatus.textContent =
+        "FAILED TO LOAD 3D ENVIRONMENT";
+
     loadingStatus.style.color = "#ff5555";
 
     loadingPercentage.textContent =
         "PLEASE REFRESH OR SELECT SKIP INTRO";
 }
 
+
 showPreparing();
+
 
 // ==========================================
 // LOAD LAPTOP
@@ -283,10 +365,15 @@ showPreparing();
 
 const mtlLoader = new MTLLoader();
 
+
 mtlLoader.load(
+
     "./models/Laptop_model_v1.mtl",
 
     (materials) => {
+
+        // Don't continue loading the intro
+        // if the visitor has already skipped it.
 
         if (state === "portfolio") return;
 
@@ -297,13 +384,19 @@ mtlLoader.load(
         objLoader.setMaterials(materials);
 
         objLoader.load(
+
             "./models/Laptop_model_v1.obj",
 
             (laptop) => {
 
                 if (state === "portfolio") return;
 
-                const box = new THREE.Box3().setFromObject(laptop);
+                // ==========================================
+                // CENTRE AND SCALE LAPTOP
+                // ==========================================
+
+                const box = new THREE.Box3()
+                    .setFromObject(laptop);
 
                 const centre = box.getCenter(
                     new THREE.Vector3()
@@ -329,39 +422,81 @@ mtlLoader.load(
                         .multiplyScalar(-scale);
                 }
 
+                // ==========================================
+                // ADD LAPTOP TO SCENE
+                // ==========================================
+
                 laptopGroup.add(laptop);
 
                 modelLoaded = true;
+
+                // ==========================================
+                // FINISH LAPTOP LOADING
+                // ==========================================
+
                 finishLoading();
 
-                console.log("Laptop loaded successfully!");
+                // ==========================================
+                // START FEATURED MODELS IN BACKGROUND
+                // ==========================================
 
-                // Start if visitor already requested the intro
-                if (introRequested && state === "waiting") {
+                startFeaturedModelLoading();
+
+                console.log(
+                    "Laptop loaded successfully!"
+                );
+
+                // ==========================================
+                // START INTRO IF REQUESTED
+                // ==========================================
+
+                if (
+                    introRequested &&
+                    state === "waiting"
+                ) {
+
                     startIntro();
                 }
+
             },
 
             (event) => {
+
                 updateLoadingProgress(event);
+
             },
 
             (error) => {
-                console.error("Laptop loading error:", error);
+
+                console.error(
+                    "Laptop loading error:",
+                    error
+                );
+
                 loadingError();
+
             }
         );
     },
 
     () => {
+
         showPreparing();
+
     },
 
     (error) => {
-        console.error("Material loading error:", error);
+
+        console.error(
+            "Material loading error:",
+            error
+        );
+
         loadingError();
+
     }
 );
+
 
 // ==========================================
 // CURSOR
@@ -370,9 +505,11 @@ mtlLoader.load(
 const cursor = document.createElement("span");
 
 cursor.className = "cursor";
+
 cursor.textContent = "█";
 
 terminalText.appendChild(cursor);
+
 
 // ==========================================
 // VISITOR INFORMATION
@@ -388,30 +525,47 @@ function getVisitorInfo() {
         userAgent.includes("iPhone") ||
         userAgent.includes("iPad")
     ) {
+
         system = "IOS";
+
     } else if (userAgent.includes("Android")) {
+
         system = "ANDROID";
+
     } else if (userAgent.includes("Windows")) {
+
         system = "WINDOWS";
+
     } else if (userAgent.includes("Mac OS")) {
+
         system = "MACOS";
+
     } else if (userAgent.includes("Linux")) {
+
         system = "LINUX";
     }
 
     let browser = "UNKNOWN";
 
     if (userAgent.includes("Edg/")) {
+
         browser = "MICROSOFT EDGE";
+
     } else if (userAgent.includes("Firefox/")) {
+
         browser = "FIREFOX";
+
     } else if (userAgent.includes("Chrome/")) {
+
         browser = "CHROME";
+
     } else if (userAgent.includes("Safari/")) {
+
         browser = "SAFARI";
     }
 
-    const localTime = new Date().toLocaleTimeString("en-GB");
+    const localTime = new Date()
+        .toLocaleTimeString("en-GB");
 
     return {
         user: "GUEST",
@@ -421,19 +575,27 @@ function getVisitorInfo() {
     };
 }
 
+
 // ==========================================
 // HELPERS
 // ==========================================
 
 function clamp(value, min, max) {
-    return Math.min(Math.max(value, min), max);
+
+    return Math.min(
+        Math.max(value, min),
+        max
+    );
 }
 
+
 function smoothstep(value) {
+
     const t = clamp(value, 0, 1);
 
     return t * t * (3 - 2 * t);
 }
+
 
 // ==========================================
 // CANCELLABLE DELAY
@@ -444,17 +606,26 @@ function pause(ms) {
     return new Promise((resolve, reject) => {
 
         if (typingController.signal.aborted) {
-            reject(new DOMException("Cancelled", "AbortError"));
+
+            reject(
+                new DOMException(
+                    "Cancelled",
+                    "AbortError"
+                )
+            );
+
             return;
         }
 
         const timer = setTimeout(() => {
+
             typingController.signal.removeEventListener(
                 "abort",
                 cancel
             );
 
             resolve();
+
         }, ms);
 
         function cancel() {
@@ -462,7 +633,10 @@ function pause(ms) {
             clearTimeout(timer);
 
             reject(
-                new DOMException("Cancelled", "AbortError")
+                new DOMException(
+                    "Cancelled",
+                    "AbortError"
+                )
             );
         }
 
@@ -473,6 +647,7 @@ function pause(ms) {
         );
     });
 }
+
 
 // ==========================================
 // APPLY LAPTOP VIEW
@@ -536,6 +711,7 @@ function applyView(progress) {
     );
 }
 
+
 // ==========================================
 // START INTRO
 // ==========================================
@@ -545,12 +721,15 @@ function requestIntro() {
     if (state !== "waiting") return;
 
     if (!modelLoaded) {
+
         introRequested = true;
+
         return;
     }
 
     startIntro();
 }
+
 
 function startIntro() {
 
@@ -581,6 +760,7 @@ function startIntro() {
         } else {
 
             applyView(1);
+
             startTerminalFade();
         }
     }
@@ -589,6 +769,7 @@ function startIntro() {
         zoomFrame
     );
 }
+
 
 // ==========================================
 // TERMINAL FADE
@@ -601,9 +782,11 @@ function startTerminalFade() {
     state = "fading";
 
     terminal.style.visibility = "visible";
+
     terminal.style.opacity = "0";
 
     terminalText.textContent = "";
+
     terminalText.appendChild(cursor);
 
     requestAnimationFrame(() => {
@@ -619,14 +802,19 @@ function startTerminalFade() {
     });
 
     pause(FADE_DURATION + 100)
+
         .then(() => {
 
             if (state === "fading") {
+
                 startTyping();
             }
+
         })
+
         .catch(() => {});
 }
+
 
 // ==========================================
 // TERMINAL TYPING
@@ -639,6 +827,7 @@ async function startTyping() {
     state = "typing";
 
     terminalText.textContent = "";
+
     terminalText.appendChild(cursor);
 
     async function typeText(text) {
@@ -660,13 +849,15 @@ async function startTyping() {
     try {
 
         // INITIALISATION
+
         await typeText(
             "> INITIALISING OPERATING SYSTEM...\n"
         );
 
-        await pause(1000);
+        await pause(700);
 
         // CLIENT DETECTION
+
         await typeText(
             "\n> DETECTING CLIENT...\n\n"
         );
@@ -689,27 +880,28 @@ async function startTyping() {
             ` LOCAL TIME: ${visitor.localTime}\n`
         );
 
-        await pause(500);
+        await pause(300);
 
         await typeText(
             "\n> CLIENT DETECTED.\n"
         );
 
-        await pause(400);
+        await pause(300);
 
         await typeText(
             "\n> ESTABLISHING CONNECTION...\n"
         );
 
-        await pause(700);
+        await pause(300);
 
         await typeText(
             "\n> ACCESS GRANTED.\n"
         );
 
-        await pause(1500);
+        await pause(1000);
 
         // LARGE WELCOME
+
         cursor.before(
             document.createTextNode("\n")
         );
@@ -743,14 +935,15 @@ async function startTyping() {
     } catch (error) {
 
         if (error.name !== "AbortError") {
-            console.error("Typing error:", error);
+
+            console.error(
+                "Typing error:",
+                error
+            );
         }
     }
 }
 
-// ==========================================
-// PORTFOLIO HEADING TYPING
-// ==========================================
 
 // ==========================================
 // LOOPING PORTFOLIO HEADING
@@ -758,14 +951,16 @@ async function startTyping() {
 
 let portfolioHeadingStarted = false;
 
+
 async function typePortfolioHeading() {
 
-    // Prevent multiple loops running
     if (portfolioHeadingStarted) return;
 
     portfolioHeadingStarted = true;
 
-    const element = document.getElementById("portfolioTyping");
+    const element = document.getElementById(
+        "portfolioTyping"
+    );
 
     const text = "Hi, I'm Gethin.";
 
@@ -773,13 +968,13 @@ async function typePortfolioHeading() {
     const deletingSpeed = 50;
     const pauseDuration = 3000;
 
-    // Pause helper
     const sleep = (ms) =>
         new Promise(resolve => setTimeout(resolve, ms));
 
     while (true) {
 
         // TYPE TEXT
+
         for (let i = 0; i <= text.length; i++) {
 
             element.textContent = text.slice(0, i);
@@ -787,10 +982,12 @@ async function typePortfolioHeading() {
             await sleep(typingSpeed);
         }
 
-        // WAIT 3 SECONDS
+        // WAIT
+
         await sleep(pauseDuration);
 
-        // DELETE TEXT BACKWARDS
+        // DELETE TEXT
+
         for (let i = text.length; i >= 0; i--) {
 
             element.textContent = text.slice(0, i);
@@ -798,10 +995,10 @@ async function typePortfolioHeading() {
             await sleep(deletingSpeed);
         }
 
-        // Small pause before typing again
         await sleep(400);
     }
 }
+
 
 // ==========================================
 // ENTER PORTFOLIO
@@ -818,6 +1015,7 @@ function enterPortfolio() {
     terminal.style.opacity = "0";
 
     const startY = window.scrollY;
+
     const endY = portfolio.offsetTop;
 
     const startTime = performance.now();
@@ -856,6 +1054,7 @@ function enterPortfolio() {
     );
 }
 
+
 // ==========================================
 // FINISH TRANSITION
 // ==========================================
@@ -867,10 +1066,14 @@ function finishPortfolioTransition() {
     state = "portfolio";
 
     cleanupIntro();
+
     typePortfolioHeading();
 
-    console.log("Welcome to Gethin Portfolio!");
+    console.log(
+        "Welcome to Gethin Portfolio!"
+    );
 }
+
 
 // ==========================================
 // CLEANUP
@@ -878,33 +1081,45 @@ function finishPortfolioTransition() {
 
 function cleanupIntro() {
 
-    // Stop typing and pauses
+    // Stop terminal typing
+
     typingController.abort();
 
-    // Stop any remaining animations
+    // Stop animations
+
     if (zoomAnimationId !== null) {
+
         cancelAnimationFrame(zoomAnimationId);
     }
 
     if (scrollAnimationId !== null) {
+
         cancelAnimationFrame(scrollAnimationId);
     }
 
-    // Hide intro elements
+    // Hide introduction elements
+
     sceneElement.style.display = "none";
+
     hero.style.display = "none";
+
     terminal.style.display = "none";
+
     skipIntroButton.style.display = "none";
 
-    // Remove intro section
+    // Remove introduction section
+
     introSection.style.display = "none";
 
-    // Portfolio is now at the top
+    // Reset scroll position
+
     window.scrollTo(0, 0);
 
-    // Restore normal scrolling
+    // Restore scrolling
+
     document.body.style.overflow = "auto";
 }
+
 
 // ==========================================
 // SKIP INTRO
@@ -914,23 +1129,53 @@ function skipIntro() {
 
     if (state === "portfolio") return;
 
+    // ==========================================
+    // REMOVE LOADING SCREEN
+    // ==========================================
+
     if (loadingScreen.isConnected) {
+
         loadingScreen.remove();
     }
 
+    // ==========================================
+    // ENTER PORTFOLIO
+    // ==========================================
+
     state = "portfolio";
+
+    // ==========================================
+    // CLEAN UP INTRO
+    // ==========================================
 
     cleanupIntro();
 
+    // ==========================================
+    // START PORTFOLIO HEADING
+    // ==========================================
+
     typePortfolioHeading();
 
-    console.log("Introduction skipped!");
+    // ==========================================
+    // START FEATURED MODELS
+    // ==========================================
+
+    // This also works if the laptop has
+    // not finished downloading yet.
+
+    startFeaturedModelLoading();
+
+    console.log(
+        "Introduction skipped!"
+    );
 }
+
 
 skipIntroButton.addEventListener(
     "click",
     skipIntro
 );
+
 
 // ==========================================
 // INPUT HANDLING
@@ -938,24 +1183,42 @@ skipIntroButton.addEventListener(
 
 document.body.style.overflow = "hidden";
 
-// Mouse wheel
-window.addEventListener("wheel", (event) => {
 
-    if (state === "portfolio") return;
+// ==========================================
+// MOUSE WHEEL
+// ==========================================
 
-    event.preventDefault();
+window.addEventListener(
 
-    if (event.deltaY <= 0) return;
+    "wheel",
 
-    if (state === "waiting") {
-        requestIntro();
-    } else if (state === "ready") {
-        enterPortfolio();
-    }
+    (event) => {
 
-}, { passive: false });
+        if (state === "portfolio") return;
 
-// Keyboard
+        event.preventDefault();
+
+        if (event.deltaY <= 0) return;
+
+        if (state === "waiting") {
+
+            requestIntro();
+
+        } else if (state === "ready") {
+
+            enterPortfolio();
+        }
+
+    },
+
+    { passive: false }
+);
+
+
+// ==========================================
+// KEYBOARD
+// ==========================================
+
 window.addEventListener("keydown", (event) => {
 
     if (state === "portfolio") return;
@@ -972,40 +1235,67 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
 
     if (state === "waiting") {
+
         requestIntro();
+
     } else if (state === "ready") {
+
         enterPortfolio();
     }
 });
 
-// Touch swipe
+
+// ==========================================
+// TOUCH SWIPE
+// ==========================================
+
 let touchStartY = 0;
 
-window.addEventListener("touchstart", (event) => {
 
-    if (state === "portfolio") return;
+window.addEventListener(
 
-    touchStartY = event.touches[0].clientY;
+    "touchstart",
 
-}, { passive: true });
+    (event) => {
 
-window.addEventListener("touchend", (event) => {
+        if (state === "portfolio") return;
 
-    if (state === "portfolio") return;
+        touchStartY = event.touches[0].clientY;
 
-    const touchEndY =
-        event.changedTouches[0].clientY;
+    },
 
-    if (touchStartY - touchEndY > 30) {
+    { passive: true }
+);
 
-        if (state === "waiting") {
-            requestIntro();
-        } else if (state === "ready") {
-            enterPortfolio();
+
+window.addEventListener(
+
+    "touchend",
+
+    (event) => {
+
+        if (state === "portfolio") return;
+
+        const touchEndY =
+            event.changedTouches[0].clientY;
+
+        if (touchStartY - touchEndY > 30) {
+
+            if (state === "waiting") {
+
+                requestIntro();
+
+            } else if (state === "ready") {
+
+                enterPortfolio();
+            }
         }
-    }
 
-}, { passive: true });
+    },
+
+    { passive: true }
+);
+
 
 // ==========================================
 // RENDER LOOP
@@ -1020,8 +1310,11 @@ function animate() {
     renderer.render(scene, camera);
 }
 
+
 applyView(0);
+
 animate();
+
 
 // ==========================================
 // PAGE RESET
@@ -1030,9 +1323,11 @@ animate();
 window.addEventListener("pageshow", () => {
 
     if (state === "waiting") {
+
         window.scrollTo(0, 0);
     }
 });
+
 
 // ==========================================
 // RESIZE
