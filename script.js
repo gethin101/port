@@ -848,14 +848,6 @@ async function startTyping() {
 
     try {
 
-        // INITIALISATION
-
-        await typeText(
-            "> INITIALISING OPERATING SYSTEM...\n"
-        );
-
-        await pause(700);
-
         // CLIENT DETECTION
 
         await typeText(
