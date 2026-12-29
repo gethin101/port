@@ -851,7 +851,7 @@ async function startTyping() {
         // CLIENT DETECTION
 
         await typeText(
-            "> DETECTING CLIENT...\n"
+            "> DETECTING CLIENT...\n\n"
         );
 
         const visitor = getVisitorInfo();
